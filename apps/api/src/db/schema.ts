@@ -102,6 +102,34 @@ export const userSettings = app.table(
   (t) => [check('user_settings_radius_km_check', sql`${t.radiusKm} BETWEEN 1 AND 20`)],
 );
 
+/**
+ * Sessions (un refresh token par appareil connecté).
+ * Seul le hash SHA-256 du token est stocké ; la rotation remplace la ligne à chaque refresh.
+ * Supprimer / révoquer une ligne déconnecte l'appareil correspondant.
+ */
+export const sessions = app.table(
+  'sessions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    refreshTokenHash: text('refresh_token_hash').notNull(),
+    /** Libellé lisible de l'appareil (ex. « iPhone de Léa »). */
+    deviceName: text('device_name'),
+    userAgent: text('user_agent'),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true }).notNull().defaultNow(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('sessions_refresh_token_hash_unique').on(t.refreshTokenHash),
+    index('sessions_user_id_idx').on(t.userId),
+    index('sessions_expires_at_idx').on(t.expiresAt),
+  ],
+);
+
 /** Dernière position de veille, arrondie par l'API (WATCH_POSITION_PRECISION_M). */
 export const userPositions = app.table(
   'user_positions',

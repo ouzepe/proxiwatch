@@ -10,6 +10,13 @@ const envSchema = z.object({
     .transform((v) => v.split(',').map((s) => s.trim()).filter(Boolean)),
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().url(),
+  JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET : 32 caractères minimum'),
+  JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET : 32 caractères minimum'),
+  JWT_ACCESS_TTL: z.string().default('15m'),
+  JWT_REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(30),
+}).refine((e) => e.JWT_ACCESS_SECRET !== e.JWT_REFRESH_SECRET, {
+  message: 'JWT_ACCESS_SECRET et JWT_REFRESH_SECRET doivent être différents',
+  path: ['JWT_REFRESH_SECRET'],
 });
 
 export type Env = z.infer<typeof envSchema>;

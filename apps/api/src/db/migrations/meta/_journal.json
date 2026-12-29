@@ -15,6 +15,13 @@
       "when": 1798585460333,
       "tag": "0001_core_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798587489380,
+      "tag": "0002_ambiguous_cerise",
+      "breakpoints": true
     }
   ]
 }
