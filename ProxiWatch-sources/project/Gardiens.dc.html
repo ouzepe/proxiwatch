@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Gardiens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box">
+<div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.3px">Mes gardiens</h1>
+<span style="font-size: 15px; color: #5B647D">Prévenus dès que vous déclenchez une alerte</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{guards}}" as="g" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{g.avatarStyle}}">{{g.initial}}</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 600">{{g.name}}</span>
+<span style="font-size: 14px; color: #5B647D">{{g.relation}}</span>
+</div>
+<button aria-label="Options du gardien" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: #5B647D; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+</button>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-pressed="{{g.sms}}" onClick="{{g.toggleSms}}" style="{{g.smsStyle}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"></path></svg>SMS</button>
+<button aria-pressed="{{g.email}}" onClick="{{g.toggleEmail}}" style="{{g.emailStyle}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6 8.5-6"></path></svg>E-mail</button>
+</div>
+</article>
+</sc-for>
+<button style="height: 56px; border-radius: 20px; border: 1.5px dashed #8FA0B5; background: transparent; color: #1E2433; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un gardien</button>
+</div>
+</div>
+<nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 84px; background: #FFFFFF; border-radius: 30px; box-shadow: 0 14px 34px rgba(30,36,51,0.12), 0 2px 6px rgba(30,36,51,0.05); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+Accueil</a>
+<a href="Carte.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>
+Carte</a>
+<a href="Annonces.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M4 10v4h3l6 4V6L7 10H4z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path><path d="M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg></span>
+Annonces</a>
+<a href="Gardiens.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #1E2433; font-size: 14px; font-weight: 600; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #9FE6DD"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"></path><path d="M15.5 5.2a3 3 0 0 1 0 5.6"></path><path d="M17.5 14.3c1.8.6 3 2.2 3.4 4.7"></path></svg></span>
+Gardiens</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { prefs: { m: { sms: true, email: true }, j: { sms: true, email: false }, s: { sms: false, email: true } } };
+}
+toggle(id, key) {
+const prefs = Object.assign({}, this.state.prefs);
+prefs[id] = Object.assign({}, prefs[id]);
+prefs[id][key] = !prefs[id][key];
+this.setState({ prefs: prefs });
+}
+renderVals() {
+const chip = (on) => 'height: 40px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; ' + (on ? 'border: 1.5px solid #1E2433; background: #1E2433; color: #FFFFFF' : 'border: 1.5px solid #D5DBE6; background: #FFFFFF; color: #5B647D');
+const avatar = (bg, fg) => 'width: 48px; height: 48px; border-radius: 50%; background: ' + bg + '; color: ' + fg + '; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0';
+const list = [
+{ id: 'm', initial: 'M', name: 'Marie', relation: 'Maman', bg: '#FFD9B8', fg: '#7A3E0C' },
+{ id: 'j', initial: 'J', name: 'Julien', relation: 'Frère', bg: '#C9E4FF', fg: '#164A80' },
+{ id: 's', initial: 'S', name: 'Sarah', relation: 'Amie', bg: '#D9D2FF', fg: '#3E2F8F' }
+];
+const p = this.state.prefs;
+return {
+guards: list.map((g) => ({
+initial: g.initial, name: g.name, relation: g.relation,
+avatarStyle: avatar(g.bg, g.fg),
+sms: p[g.id].sms ? 'true' : 'false',
+email: p[g.id].email ? 'true' : 'false',
+smsStyle: chip(p[g.id].sms),
+emailStyle: chip(p[g.id].email),
+toggleSms: () => this.toggle(g.id, 'sms'),
+toggleEmail: () => this.toggle(g.id, 'email')
+}))
+};
+}
+}
+</script>
+</body>
+</html>

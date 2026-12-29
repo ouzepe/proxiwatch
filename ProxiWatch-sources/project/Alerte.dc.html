@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Alerte active</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFE4E4}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #C8303A; font-family: 'Outfit', system-ui, sans-serif; color: #FFFFFF; box-sizing: border-box; padding: 56px 20px 32px; display: flex; flex-direction: column">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.16); padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(255,255,255,0.3)"></span>Alerte active</span>
+<h1 style="margin: 18px 0 0; font-size: 34px; font-weight: 600; letter-spacing: -0.4px">Alerte envoyée</h1>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4">Restez où vous êtes si vous le pouvez. De l’aide arrive.</p>
+<div style="margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center">
+<div style="width: 152px; height: 152px; border-radius: 50%; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center">
+<div style="width: 104px; height: 104px; border-radius: 50%; background: #FFFFFF; color: #C8303A; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,0.18)">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1">00:42</span>
+<span style="font-size: 14px">depuis le déclenchement</span>
+</div>
+</div>
+<div style="margin-top: 24px; background: rgba(255,255,255,0.12); border-radius: 24px; padding: 6px 16px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"></path><path d="M15.5 5.2a3 3 0 0 1 0 5.6"></path><path d="M17.5 14.3c1.8.6 3 2.2 3.4 4.7"></path></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">3 gardiens prévenus</span><span style="font-size: 14px">Par SMS et e-mail</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">Visible dans un rayon de 2 km</span><span style="font-size: 14px">Les utilisateurs proches voient votre position</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">Position partagée en direct</span><span style="font-size: 14px">Rue Garibaldi, Lyon 3e</span></div>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<a href="Main.dc.html" style="height: 56px; border-radius: 18px; background: #FFFFFF; color: #A3222B; text-decoration: none; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center">Je suis en sécurité</a>
+<button style="height: 56px; border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.7); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Appeler le 112</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

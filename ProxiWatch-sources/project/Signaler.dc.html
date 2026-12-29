@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Signaler une disparition</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+input::placeholder,textarea::placeholder{color:#8A93A8}
+</style>
+</helmet>
+<div style="width: 390px; height: 980px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Annonces.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #1E2433; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(30,36,51,0.08)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.3px">Signaler une disparition</h1>
+<span style="font-size: 14px; color: #5B647D">Diffusée aux utilisateurs à proximité</span></div>
+</div>
+<form style="display: flex; flex-direction: column; gap: 14px">
+<button type="button" style="height: 128px; border-radius: 22px; border: 1.5px dashed #8FA0B5; background: #FFFFFF; color: #1E2433; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #D5F3EF; color: #0B7A70; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></span>
+<span style="font-size: 15px; font-weight: 600">Ajouter une photo récente</span></button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Prénom
+<input type="text" placeholder="Ex. : Rose" style="height: 54px; border: none; border-radius: 16px; padding: 0 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nom
+<input type="text" placeholder="Ex. : Durand" style="height: 54px; border: none; border-radius: 16px; padding: 0 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Âge
+<input type="number" placeholder="Ex. : 82" style="height: 54px; border: none; border-radius: 16px; padding: 0 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Heure de disparition
+<input type="time" value="09:15" style="height: 54px; border: none; border-radius: 16px; padding: 0 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; min-width: 0"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Dernier lieu connu
+<span style="display: flex; align-items: center; gap: 10px; height: 54px; background: #FFFFFF; border-radius: 16px; padding: 0 14px; color: #C8303A; box-shadow: 0 4px 14px rgba(30,36,51,0.05)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>
+<input type="text" placeholder="Rechercher une adresse" style="flex: 1; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1E2433; min-width: 0"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Description physique
+<textarea rows="3" placeholder="Taille, vêtements portés, signes distinctifs…" style="border: none; border-radius: 16px; padding: 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; resize: none"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Informations complémentaires
+<textarea rows="2" placeholder="État de santé, lieux fréquentés…" style="border: none; border-radius: 16px; padding: 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; resize: none"></textarea></label>
+</form>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; line-height: 1.4; color: #5B647D; text-align: center">En cas de danger immédiat, appelez d’abord le 17 ou le 112.</span>
+<a href="DetailAlerte.dc.html" style="height: 58px; border-radius: 20px; background: #C8303A; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 12px 26px rgba(229,72,77,0.32)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path><path d="M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg>Diffuser l’annonce</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Services locaux hors Supabase.
+# La base PostgreSQL + PostGIS et le stockage S3 sont fournis par Supabase en local
+# (`pnpm db:start`, qui utilise aussi Docker).
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: proxiwatch-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  redis-data:

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Notification push</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#9FE6DD}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #1B2232; font-family: 'Outfit', system-ui, sans-serif; color: #FFFFFF; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: -120px; top: 420px; width: 460px; height: 460px; border-radius: 50%; background: #23465A"></div>
+<div aria-hidden="true" style="position: absolute; left: 180px; top: 560px; width: 360px; height: 360px; border-radius: 50%; background: #2B3A55"></div>
+<div style="position: relative; padding: 76px 16px 0; display: flex; flex-direction: column; align-items: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>
+<span style="margin-top: 10px; font-size: 18px; font-weight: 500">Vendredi 13 novembre</span>
+<span style="font-size: 92px; font-weight: 300; line-height: 1; letter-spacing: -2px">10:45</span>
+<div style="margin-top: 260px; width: 100%; display: flex; flex-direction: column; gap: 10px">
+<div style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.14); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(20px)">
+<div style="display: flex; gap: 12px">
+<img src="../assets/logo.svg" alt="" width="44" height="44" style="width: 44px; height: 44px; display: block; flex-shrink: 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600; letter-spacing: 0.4px">PROXIWATCH</span><span>maintenant</span></div>
+<span style="font-size: 17px; font-weight: 600">Alerte à 350 m de vous</span>
+<span style="font-size: 15px; line-height: 1.35">Une personne a besoin d’aide rue Paul Bert. Pouvez-vous intervenir ?</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button style="height: 46px; border-radius: 15px; border: none; background: rgba(255,255,255,0.16); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600">Ignorer</button>
+<a href="Carte.dc.html" style="height: 46px; border-radius: 15px; background: #E5484D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Voir l’alerte</a>
+</div>
+</div>
+<a href="DetailAlerte.dc.html" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #FFFFFF">
+<img src="../assets/logo.svg" alt="" width="36" height="36" style="width: 36px; height: 36px; display: block; flex-shrink: 0">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Disparition près de chez vous</span><span style="font-size: 14px">Rose, 82 ans · vue rue Garibaldi</span></span>
+<span style="font-size: 13px; align-self: flex-start">il y a 8 min</span>
+</a>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 10px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #FFFFFF"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

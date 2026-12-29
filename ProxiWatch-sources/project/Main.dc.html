@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+@keyframes pwRoad{from{background-position:0 0}to{background-position:-60px 0}}
+@keyframes pwSpin{to{transform:rotate(360deg)}}
+@keyframes pwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pwProg{from{width:0}to{width:100%}}
+@keyframes pwCap1{0%,28%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes pwCap2{0%,33%{opacity:0;transform:translateY(8px)}39%,61%{opacity:1;transform:none}67%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes pwCap3{0%,66%{opacity:0;transform:translateY(8px)}72%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.pw-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 1100px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box">
+<div style="padding: 56px 20px 0; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.3px">Bonjour, Léa</h1>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 15px; color: #5B647D">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>
+<span>Lyon 3e · périmètre de 2 km</span>
+</div>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="Notifications.dc.html" aria-label="Notifications" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative; color: #1E2433; text-decoration: none; box-shadow: 0 4px 14px rgba(30,36,51,0.08)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>
+<span style="position: absolute; top: 12px; right: 13px; width: 9px; height: 9px; border-radius: 50%; background: #E5484D; border: 2px solid #FFFFFF"></span>
+</a>
+<a href="Profil.dc.html" aria-label="Mon profil" style="width: 48px; height: 48px; border-radius: 50%; background: #FFD9B8; color: #7A3E0C; font-size: 18px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; border: 3px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 4px 14px rgba(30,36,51,0.08)">L</a>
+</div>
+</div>
+<div style="margin-top: 20px; align-self: flex-start; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 10px 16px 10px 12px; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #0F9488; box-shadow: 0 0 0 4px #CFF0EC"></span>
+<span style="font-size: 15px; font-weight: 600">Vous êtes en sécurité</span>
+</div>
+<div style="margin-top: 18px; display: flex; justify-content: center">
+<div style="width: 232px; height: 232px; border-radius: 50%; background: rgba(229,72,77,0.08); display: flex; align-items: center; justify-content: center">
+<div style="width: 190px; height: 190px; border-radius: 50%; background: rgba(229,72,77,0.14); display: flex; align-items: center; justify-content: center">
+<a href="Alerte.dc.html" aria-label="Déclencher une alerte SOS" style="width: 152px; height: 152px; border-radius: 50%; background: #E5484D; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 18px 40px rgba(229,72,77,0.38), inset 0 -6px 0 rgba(0,0,0,0.08)">
+<span style="font-size: 46px; font-weight: 700; letter-spacing: 1px; line-height: 1">SOS</span>
+<span style="font-size: 14px; font-weight: 500">Maintenir 3 s</span>
+</a>
+</div>
+</div>
+</div>
+<p style="margin: 12px auto 0; max-width: 300px; text-align: center; font-size: 15px; line-height: 1.45; color: #5B647D">Vos gardiens sont prévenus et les utilisateurs proches voient votre position.</p>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a href="Gardiens.dc.html" style="background: #FFFFFF; border-radius: 24px; padding: 16px; text-decoration: none; color: #1E2433; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<span style="font-size: 14px; color: #5B647D">Gardiens</span>
+<span style="font-size: 20px; font-weight: 600">3 actifs</span>
+<span style="display: flex">
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #FFD9B8; color: #7A3E0C; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">M</span>
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #C9E4FF; color: #164A80; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; margin-left: -8px">J</span>
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #D9D2FF; color: #3E2F8F; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; margin-left: -8px">S</span>
+</span>
+</a>
+<a href="Carte.dc.html" style="background: #FFFFFF; border-radius: 24px; padding: 16px; text-decoration: none; color: #1E2433; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<span style="font-size: 14px; color: #5B647D">Autour de vous</span>
+<span style="font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E5484D"></span>1 alerte</span>
+<span style="font-size: 14px; color: #5B647D">à 350 m · il y a 2 min</span>
+</a>
+</div>
+<aside aria-label="Publicité" style="margin-top: 16px; background: #FFFFFF; border-radius: 24px; padding: 10px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<div style="position: relative; height: 186px; border-radius: 16px; overflow: hidden; background: #1B2A4A">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 38px; height: 70px; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px; opacity: 0.9">
+<span style="width: 34px; height: 46px; background: #24365C; border-radius: 4px 4px 0 0"></span>
+<span style="width: 26px; height: 64px; background: #2A3E68; border-radius: 4px 4px 0 0"></span>
+<span style="width: 40px; height: 38px; background: #24365C; border-radius: 4px 4px 0 0"></span>
+<span style="width: 22px; height: 58px; background: #2A3E68; border-radius: 4px 4px 0 0"></span>
+<span style="width: 44px; height: 30px; background: #24365C; border-radius: 4px 4px 0 0"></span>
+<span style="width: 30px; height: 52px; background: #2A3E68; border-radius: 4px 4px 0 0"></span>
+<span style="width: 38px; height: 42px; background: #24365C; border-radius: 4px 4px 0 0"></span>
+<span style="width: 28px; height: 60px; background: #2A3E68; border-radius: 4px 4px 0 0"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 38px; background: #2C313D"></div>
+<div aria-hidden="true" class="pw-anim" style="position: absolute; left: 0; right: 0; bottom: 17px; height: 4px; background: repeating-linear-gradient(90deg, #F5D76E 0 28px, transparent 28px 60px); animation: pwRoad 0.9s linear infinite"></div>
+<div aria-hidden="true" class="pw-anim" style="position: absolute; left: 22px; bottom: 26px; width: 128px; height: 80px; animation: pwBob 0.6s ease-in-out infinite">
+<svg width="128" height="80" viewBox="0 0 128 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="pw-anim" style="transform-origin: 28px 56px; animation: pwSpin 0.7s linear infinite"><circle cx="28" cy="56" r="20" stroke="#E8ECF5" stroke-width="4"></circle><path d="M28 38v36M10 56h36M15 43l26 26M41 43L15 69" stroke="#8C9BBE" stroke-width="1.5"></path></g>
+<g class="pw-anim" style="transform-origin: 100px 56px; animation: pwSpin 0.7s linear infinite"><circle cx="100" cy="56" r="20" stroke="#E8ECF5" stroke-width="4"></circle><path d="M100 38v36M82 56h36M87 43l26 26M113 43L87 69" stroke="#8C9BBE" stroke-width="1.5"></path></g>
+<path d="M28 56L50 26h34L100 56M50 26l14 30h12L84 26M64 56L50 26" stroke="#FF8A3D" stroke-width="5"></path>
+<path d="M46 18h12M84 26l-4-12h10" stroke="#E8ECF5" stroke-width="4"></path>
+<rect x="56" y="30" width="20" height="10" rx="3" fill="#FFD166" stroke="none"></rect>
+</svg>
+</div>
+<div style="position: absolute; right: 16px; top: 34px; width: 170px; height: 70px; color: #FFFFFF">
+<div class="pw-anim" style="position: absolute; inset: 0; animation: pwCap1 9s ease infinite"><span style="display: block; font-size: 13px; font-weight: 600; color: #FFD166">NOUVEAU</span><span style="display: block; font-size: 24px; font-weight: 700; line-height: 1.1">Brisa Vélos</span></div>
+<div class="pw-anim" style="position: absolute; inset: 0; opacity: 0; animation: pwCap2 9s ease infinite"><span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.15">Traversez la ville sans effort</span></div>
+<div class="pw-anim" style="position: absolute; inset: 0; opacity: 0; animation: pwCap3 9s ease infinite"><span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.15">Essai gratuit en boutique</span></div>
+</div>
+<span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 600; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 7px; border-radius: 6px">Publicité</span>
+<button onClick="{{toggleSound}}" aria-label="{{soundLabel}}" aria-pressed="{{soundOn}}" style="position: absolute; right: 10px; bottom: 12px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; border: none; background: rgba(0,0,0,0.55); color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">
+<sc-if value="{{muted}}" hint-placeholder-val="{{ true }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"></path><path d="M17 9.5l4 5M21 9.5l-4 5"></path></svg>Son coupé
+</sc-if>
+<sc-if value="{{unmuted}}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path><path d="M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg>Son activé
+</sc-if>
+</button>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.2)"><div class="pw-anim" style="height: 3px; width: 0; background: #FFD166; animation: pwProg 9s linear infinite"></div></div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 4px 4px">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #FF8A3D; color: #1B2A4A; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">B</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Brisa Vélos</span><span style="font-size: 13px; color: #5B647D">Sponsorisé</span></span>
+<a href="#" style="height: 40px; padding: 0 16px; border-radius: 999px; background: #1E2433; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center">En savoir plus</a>
+</div>
+</aside>
+</div>
+<nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 84px; background: #FFFFFF; border-radius: 30px; box-shadow: 0 14px 34px rgba(30,36,51,0.12), 0 2px 6px rgba(30,36,51,0.05); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #1E2433; font-size: 14px; font-weight: 600; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #9FE6DD"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+Accueil</a>
+<a href="Carte.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>
+Carte</a>
+<a href="Annonces.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M4 10v4h3l6 4V6L7 10H4z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path><path d="M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg></span>
+Annonces</a>
+<a href="Gardiens.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"></path><path d="M15.5 5.2a3 3 0 0 1 0 5.6"></path><path d="M17.5 14.3c1.8.6 3 2.2 3.4 4.7"></path></svg></span>
+Gardiens</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { muted: true };
+}
+renderVals() {
+const muted = this.state.muted;
+return {
+muted: muted,
+unmuted: !muted,
+soundOn: muted ? 'false' : 'true',
+soundLabel: muted ? 'Activer le son de la publicité' : 'Couper le son de la publicité',
+toggleSound: () => this.setState({ muted: !muted })
+};
+}
+}
+</script>
+</body>
+</html>

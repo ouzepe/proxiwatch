@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Préférences d’alerte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+input[type=range]{accent-color:#0F9488}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box; padding: 56px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Profil.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #1E2433; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(30,36,51,0.08)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.3px">Préférences d’alerte</h1>
+</div>
+<h2 style="margin: 10px 0 0; font-size: 15px; font-weight: 600; color: #5B647D">Canaux de réception</h2>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 4px 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<sc-for list="{{channels}}" as="c" hint-placeholder-count="3">
+<div style="{{c.rowStyle}}">
+<span style="width: 40px; height: 40px; border-radius: 13px; background: #EAF7F6; color: #0B7A70; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{c.badge}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">{{c.label}}</span><span style="font-size: 13px; color: #5B647D">{{c.hint}}</span></span>
+<button role="switch" aria-checked="{{c.on}}" aria-label="{{c.label}}" onClick="{{c.toggle}}" style="{{c.trackStyle}}"><span style="{{c.knobStyle}}"></span></button>
+</div>
+</sc-for>
+</div>
+<h2 style="margin: 10px 0 0; font-size: 15px; font-weight: 600; color: #5B647D">Rayon d’action</h2>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 4px 14px rgba(30,36,51,0.06)">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<label for="rayon" style="font-size: 16px; font-weight: 600">Rayon de notification</label>
+<span style="font-size: 26px; font-weight: 700; color: #0B7A70">{{radius}} km</span>
+</div>
+<input id="rayon" type="range" min="1" max="20" step="1" value="{{radius}}" onChange="{{setRadius}}" style="width: 100%; height: 28px; margin: 0">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B647D"><span>1 km</span><span>20 km</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5B647D">Vous recevez les alertes et les disparitions signalées dans ce périmètre autour de votre position.</p>
+</div>
+<h2 style="margin: 10px 0 0; font-size: 15px; font-weight: 600; color: #5B647D">Types d’alerte</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="height: 40px; padding: 0 14px; border-radius: 999px; background: #1E2433; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center">Personnes en danger</span>
+<span style="height: 40px; padding: 0 14px; border-radius: 999px; background: #1E2433; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center">Disparitions</span>
+<span style="height: 40px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; color: #5B647D; border: 1.5px solid #D5DBE6; box-sizing: border-box; font-size: 14px; font-weight: 600; display: flex; align-items: center">Personnes retrouvées</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { push: true, sms: true, email: false, radius: 2 };
+}
+renderVals() {
+const list = [
+{ key: 'push', badge: 'App', label: 'Notifications push', hint: 'Sur ce téléphone' },
+{ key: 'sms', badge: 'SMS', label: 'Alertes par SMS', hint: 'Même sans connexion internet' },
+{ key: 'email', badge: '@', label: 'Alertes par e-mail', hint: 'Récapitulatif et suivi' }
+];
+return {
+radius: this.state.radius,
+setRadius: (e) => this.setState({ radius: Number(e.target.value) }),
+channels: list.map((c, i) => {
+const on = this.state[c.key];
+return {
+badge: c.badge, label: c.label, hint: c.hint,
+on: on ? 'true' : 'false',
+rowStyle: 'display: flex; align-items: center; gap: 12px; padding: 12px 0;' + (i < list.length - 1 ? ' border-bottom: 1px solid #EDF0F5' : ''),
+trackStyle: 'width: 52px; height: 32px; border-radius: 999px; border: none; padding: 3px; cursor: pointer; display: flex; flex-shrink: 0; box-sizing: border-box; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#0F9488' : '#C9D0DC'),
+knobStyle: 'width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.18)',
+toggle: () => this.setState({ [c.key]: !on })
+};
+})
+};
+}
+}
+</script>
+</body>
+</html>

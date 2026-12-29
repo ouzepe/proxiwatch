@@ -1,0 +1,25 @@
+{
+  "name": "proxiwatch",
+  "private": true,
+  "packageManager": "pnpm@9.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @proxiwatch/api dev",
+    "dev:mobile": "pnpm --filter @proxiwatch/mobile start",
+    "db:start": "supabase start -x gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
+    "db:stop": "supabase stop",
+    "db:migrate": "pnpm --filter @proxiwatch/api db:migrate",
+    "db:generate": "pnpm --filter @proxiwatch/api db:generate",
+    "services:up": "docker compose up -d",
+    "services:down": "docker compose down",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:start:full": "supabase start"
+  },
+  "devDependencies": {
+    "supabase": "^3.1.0",
+    "typescript": "~6.0.3"
+  }
+}
