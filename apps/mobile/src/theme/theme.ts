@@ -114,6 +114,44 @@ export const colors = {
     progressTrack: 'rgba(255,255,255,0.2)',
   },
 
+  // Feuilles d'options et boîtes de dialogue
+  scrim: 'rgba(14,24,48,0.48)',
+  sheetHandle: '#D5DBE6',
+  neutralButton: '#F3F6F9',
+
+  // Actualités
+  news: {
+    warningBg: '#FFF4D6',
+    warningIcon: '#FFD166',
+    warningText: '#5C3D00',
+    warningSub: '#7A5600',
+    overlay: 'rgba(14,24,48,0.94)',
+    onImageMuted: '#E3E9F5',
+    shareSub: '#C3CCE6',
+    bookmarkBg: '#F3F6F9',
+    separatorDot: '#8A93A8',
+    /** Illustration « Marché de Noël » de la carte À la une. */
+    scene: {
+      sky: '#1B2A4A',
+      wire: '#3A4C74',
+      moon: '#FFE8A3',
+      lightYellow: '#FFD166',
+      lightOrange: '#FF8A3D',
+      lightTeal: '#9FE6DD',
+      tree: '#1F6F5C',
+      treeLight: '#258A72',
+      stall: '#F4E3C3',
+      counter: '#C98B4B',
+      counterDark: '#B9773C',
+      awningLight: '#FFF7EC',
+      awningRed: '#E5484D',
+      awningTeal: '#0F9488',
+      awningBlue: '#2F68F5',
+      ground: '#24365C',
+      star: '#FFFFFF',
+    },
+  },
+
   transparent: 'transparent',
 } as const;
 
@@ -205,6 +243,9 @@ export const shadows = {
   toggleKnob: '0 2px 6px rgba(0,0,0,0.18)',
   logo: '0 16px 24px rgba(31,72,214,0.3)',
   logoSmall: '0 14px 22px rgba(31,72,214,0.3)',
+  featured: '0 10px 26px rgba(27,42,74,0.22)',
+  bottomSheet: '0 -10px 30px rgba(14,24,48,0.18)',
+  dialog: '0 20px 50px rgba(14,24,48,0.25)',
 } as const;
 
 export const layout = {

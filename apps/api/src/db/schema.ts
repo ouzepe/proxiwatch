@@ -6,6 +6,7 @@ import {
   index,
   integer,
   pgSchema,
+  primaryKey,
   real,
   smallint,
   text,
@@ -18,6 +19,10 @@ import {
  * Toutes les tables de ProxiWatch vivent dans le schéma `app`.
  * Ce schéma n'est PAS exposé par l'API REST automatique de Supabase (PostgREST) :
  * seules notre API et ses règles métier peuvent lire ou écrire ces données.
+ *
+ * Défense en profondeur : RLS activé sur chaque table, sans aucune policy.
+ * Les rôles Supabase `anon` / `authenticated` n'ont donc accès à aucune ligne même si le
+ * schéma venait à être exposé. Notre API se connecte avec un rôle BYPASSRLS (non concerné).
  *
  * Les énumérations et les limites suivent les schémas zod de `@proxiwatch/shared`.
  */
@@ -49,12 +54,14 @@ export const guardianInviteStatus = app.enum('guardian_invite_status', [
   'declined',
 ]);
 export const missingStatus = app.enum('missing_status', ['searching', 'found', 'closed']);
+export const newsCategory = app.enum('news_category', ['security', 'traffic', 'event', 'weather', 'community']);
 export const notificationType = app.enum('notification_type', [
   'alert_nearby',
   'missing_new',
   'missing_found',
   'guardian_accepted',
   'search_extended',
+  'missing_seen',
 ]);
 
 // --- Utilisateurs ---
@@ -78,7 +85,7 @@ export const users = app.table(
     uniqueIndex('users_email_unique').on(sql`lower(${t.email})`),
     uniqueIndex('users_phone_unique').on(t.phone),
   ],
-);
+).enableRLS();
 
 export const userSettings = app.table(
   'user_settings',
@@ -100,7 +107,7 @@ export const userSettings = app.table(
     updatedAt: updatedAt(),
   },
   (t) => [check('user_settings_radius_km_check', sql`${t.radiusKm} BETWEEN 1 AND 20`)],
-);
+).enableRLS();
 
 /**
  * Sessions (un refresh token par appareil connecté).
@@ -128,7 +135,7 @@ export const sessions = app.table(
     index('sessions_user_id_idx').on(t.userId),
     index('sessions_expires_at_idx').on(t.expiresAt),
   ],
-);
+).enableRLS();
 
 /** Dernière position de veille, arrondie par l'API (WATCH_POSITION_PRECISION_M). */
 export const userPositions = app.table(
@@ -141,7 +148,7 @@ export const userPositions = app.table(
     updatedAt: updatedAt(),
   },
   (t) => [index('user_positions_position_idx').using('gist', t.position)],
-);
+).enableRLS();
 
 // --- Gardiens ---
 
@@ -157,7 +164,8 @@ export const guardians = app.table(
     name: text('name').notNull(),
     relation: text('relation').notNull().default(''),
     phone: text('phone'),
-    email: text('email'),
+    /** Obligatoire : invitation et alertes envoyées par e-mail. */
+    email: text('email').notNull(),
     notifySms: boolean('notify_sms').notNull().default(true),
     notifyEmail: boolean('notify_email').notNull().default(false),
     inviteStatus: guardianInviteStatus('invite_status').notNull().default('pending'),
@@ -167,9 +175,8 @@ export const guardians = app.table(
   (t) => [
     index('guardians_user_id_idx').on(t.userId),
     index('guardians_guardian_user_id_idx').on(t.guardianUserId),
-    check('guardians_contact_check', sql`${t.phone} IS NOT NULL OR ${t.email} IS NOT NULL`),
   ],
-);
+).enableRLS();
 
 // --- Alertes SOS ---
 
@@ -199,7 +206,7 @@ export const alerts = app.table(
       .where(sql`${t.status} = 'active'`),
     index('alerts_ended_at_idx').on(t.endedAt),
   ],
-);
+).enableRLS();
 
 /** Trajet pendant une alerte ; lignes supprimées 48 h après la clôture. */
 export const alertPositions = app.table(
@@ -213,7 +220,7 @@ export const alertPositions = app.table(
     recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('alert_positions_alert_id_recorded_at_idx').on(t.alertId, t.recordedAt)],
-);
+).enableRLS();
 
 // --- Disparitions ---
 
@@ -247,7 +254,7 @@ export const missingReports = app.table(
     check('missing_reports_age_check', sql`${t.age} BETWEEN 0 AND 120`),
     check('missing_reports_search_radius_km_check', sql`${t.searchRadiusKm} > 0`),
   ],
-);
+).enableRLS();
 
 // --- Notifications ---
 
@@ -272,4 +279,68 @@ export const notifications = app.table(
       .on(t.userId)
       .where(sql`${t.readAt} IS NULL`),
   ],
-);
+).enableRLS();
+
+// --- Actualités locales ---
+
+export const news = app.table(
+  'news',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** Auteur quand l'info est partagée par un utilisateur ; NULL pour une source officielle. */
+    authorId: uuid('author_id').references(() => users.id, { onDelete: 'set null' }),
+    category: newsCategory('category').notNull(),
+    title: text('title').notNull(),
+    summary: text('summary'),
+    source: text('source').notNull(),
+    periodLabel: text('period_label'),
+    /** NULL : l'info concerne tout le secteur (météo…). */
+    position: geographyPoint('position'),
+    photoUrl: text('photo_url'),
+    featured: boolean('featured').notNull().default(false),
+    isWarning: boolean('is_warning').notNull().default(false),
+    anonymous: boolean('anonymous').notNull().default(false),
+    publishedAt: timestamp('published_at', { withTimezone: true }).notNull().defaultNow(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('news_published_at_idx').on(t.publishedAt),
+    index('news_position_idx').using('gist', t.position),
+    check('news_title_length_check', sql`char_length(${t.title}) BETWEEN 3 AND 160`),
+  ],
+).enableRLS();
+
+/** Actualités enregistrées (signet) par chaque utilisateur. */
+export const newsBookmarks = app.table(
+  'news_bookmarks',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    newsId: uuid('news_id')
+      .notNull()
+      .references(() => news.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.newsId] })],
+).enableRLS();
+
+/**
+ * Codes de réinitialisation du mot de passe (« Mot de passe oublié »).
+ * Seul le hash du code à 6 chiffres est stocké ; il expire après 15 minutes et 5 essais.
+ */
+export const passwordResets = app.table(
+  'password_resets',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    codeHash: text('code_hash').notNull(),
+    attempts: smallint('attempts').notNull().default(0),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index('password_resets_user_id_idx').on(t.userId)],
+).enableRLS();

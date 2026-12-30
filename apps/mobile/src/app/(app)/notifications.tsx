@@ -2,7 +2,7 @@ import type { AppNotification } from '@proxiwatch/shared';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { useMarkAllNotificationsRead, useNotifications } from '@/api/hooks/notifications';
+import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/api/hooks/notifications';
 import { NotificationItem } from '@/components/notifications/NotificationItem';
 import { Screen, ScreenHeader, SectionTitle, Text } from '@/components/ui';
 import { colors, radii, spacing } from '@/theme';
@@ -14,7 +14,7 @@ function isToday(iso: string) {
 function targetOf(n: AppNotification): (() => void) | undefined {
   if (!n.targetId) return undefined;
   if (n.type === 'alert_nearby') return () => router.navigate('/carte');
-  if (n.type === 'missing_new' || n.type === 'search_extended') {
+  if (n.type === 'missing_new' || n.type === 'search_extended' || n.type === 'missing_seen' || n.type === 'missing_found') {
     return () => router.push({ pathname: '/disparitions/[id]', params: { id: n.targetId! } });
   }
   return undefined;
@@ -23,6 +23,11 @@ function targetOf(n: AppNotification): (() => void) | undefined {
 export default function NotificationsScreen() {
   const { data = [] } = useNotifications();
   const markAll = useMarkAllNotificationsRead();
+  const markRead = useMarkNotificationRead();
+  const open = (n: AppNotification) => () => {
+    if (!n.readAt) markRead.mutate(n.id);
+    targetOf(n)?.();
+  };
   const today = data.filter((n) => isToday(n.createdAt));
   const earlier = data.filter((n) => !isToday(n.createdAt));
 
@@ -44,7 +49,7 @@ export default function NotificationsScreen() {
       />
       {today.length > 0 && <SectionTitle>Aujourd’hui</SectionTitle>}
       {today.map((n) => (
-        <NotificationItem key={n.id} notification={n} onPress={targetOf(n)} />
+        <NotificationItem key={n.id} notification={n} onPress={open(n)} />
       ))}
       {earlier.length > 0 && <SectionTitle>Plus tôt</SectionTitle>}
       {earlier.map((n) => (

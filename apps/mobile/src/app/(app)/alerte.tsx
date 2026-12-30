@@ -7,7 +7,7 @@ import { AlertBeacon } from '@/components/alert/AlertBeacon';
 import { AlertStatusList, type AlertStatusItem } from '@/components/alert/AlertStatusList';
 import { AlertTimer } from '@/components/alert/AlertTimer';
 import { Button, Screen, Text } from '@/components/ui';
-import { mockMyAlertAddress } from '@/mocks/alerts';
+import { useStreetAddress } from '@/location/useStreetAddress';
 import { useMyAlert } from '@/stores/alert';
 import { useSettings } from '@/stores/settings';
 import { colors, spacing } from '@/theme';
@@ -21,6 +21,7 @@ export default function ActiveAlertScreen() {
   const { activeSince, stop } = useMyAlert();
   const radiusKm = useSettings((s) => s.radiusKm);
   const { data: guardians = [] } = useGuardians();
+  const { data: address } = useStreetAddress();
 
   const notified = guardians.filter((g) => g.inviteStatus === 'accepted' && (g.notifySms || g.notifyEmail));
   const usesSms = notified.some((g) => g.notifySms);
@@ -34,7 +35,7 @@ export default function ActiveAlertScreen() {
       subtitle: channels ? `Par ${channels}` : 'Aucun canal activé',
     },
     { icon: 'radius', title: `Visible dans un rayon de ${radiusKm} km`, subtitle: 'Les utilisateurs proches voient votre position' },
-    { icon: 'pin', title: 'Position partagée en direct', subtitle: mockMyAlertAddress },
+    { icon: 'pin', title: 'Position partagée en direct', subtitle: address ?? 'Localisation en cours…' },
   ];
 
   const markSafe = () => {

@@ -9,7 +9,8 @@ import { Avatar, Card, Chip, IconButton, Text, type AvatarTone } from '../ui';
 type Props = {
   guardian: Guardian;
   tone: AvatarTone;
-  onToggleSms: () => void;
+  /** Absent quand le gardien n'a pas de numéro : la pastille SMS est alors inactive. */
+  onToggleSms?: () => void;
   onToggleEmail: () => void;
   onOptions: () => void;
 };

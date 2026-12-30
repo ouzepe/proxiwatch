@@ -6,3 +6,5 @@ export * from './schemas/guardian';
 export * from './schemas/alert';
 export * from './schemas/missing';
 export * from './schemas/notification';
+export * from './schemas/news';
+export * from './schemas/auth';

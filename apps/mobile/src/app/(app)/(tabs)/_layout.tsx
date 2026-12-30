@@ -8,6 +8,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" />
       <Tabs.Screen name="carte" />
       <Tabs.Screen name="annonces" />
+      <Tabs.Screen name="actualites" />
       <Tabs.Screen name="gardiens" />
     </Tabs>
   );

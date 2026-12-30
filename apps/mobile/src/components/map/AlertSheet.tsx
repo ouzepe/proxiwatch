@@ -6,10 +6,10 @@ import { formatDistance, formatRelative } from '@/utils/format';
 
 import { Badge, Button, Text } from '../ui';
 
-type Props = { alert: NearbyAlert; onGo: () => void; onCallEmergency: () => void };
+type Props = { alert: NearbyAlert; onCallEmergency: () => void };
 
 /** Fiche de l'alerte sélectionnée sur la carte. */
-export function AlertSheet({ alert, onGo, onCallEmergency }: Props) {
+export function AlertSheet({ alert, onCallEmergency }: Props) {
   return (
     <View style={styles.sheet} accessibilityLabel="Alerte à proximité">
       <View style={styles.header}>
@@ -24,10 +24,14 @@ export function AlertSheet({ alert, onGo, onCallEmergency }: Props) {
       <Text size="md" color={colors.textSecondary}>
         À {formatDistance(alert.distanceM)} · {alert.addressLabel}
       </Text>
-      <View style={styles.actions}>
-        <Button label="M’y rendre" size="md" onPress={onGo} style={styles.action} />
-        <Button label="Appeler le 112" size="md" variant="dangerOutline" onPress={onCallEmergency} style={styles.action} />
-      </View>
+      <Button
+        label="Appeler le 112"
+        size="md"
+        variant="dangerOutline"
+        icon="phone"
+        onPress={onCallEmergency}
+        style={styles.call}
+      />
     </View>
   );
 }
@@ -42,6 +46,5 @@ const styles = StyleSheet.create({
   },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { marginTop: spacing.sm },
-  actions: { flexDirection: 'row', gap: spacing.ml, marginTop: spacing.lg },
-  action: { flex: 1, paddingHorizontal: spacing.md },
+  call: { marginTop: spacing.lg },
 });

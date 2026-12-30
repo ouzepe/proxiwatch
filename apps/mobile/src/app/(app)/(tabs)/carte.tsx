@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useNearbyAlerts } from '@/api/hooks/alerts';
@@ -16,12 +16,12 @@ import { useRequestLocationForSos } from '@/location/useRequestLocationForSos';
 import { useLocation } from '@/stores/location';
 import { useSettings } from '@/stores/settings';
 import { colors, layout, spacing } from '@/theme';
-import { callEmergency, openDirections } from '@/utils/emergency';
+import { callEmergency } from '@/utils/emergency';
 
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
   const radiusKm = useSettings((s) => s.radiusKm);
-  const { permission, position } = useLocation();
+  const { permission, position, precise } = useLocation();
   const askLocation = useRequestLocationForSos();
   const [filter, setFilter] = useState<MapFilter>('all');
   const [query, setQuery] = useState('');
@@ -51,6 +51,13 @@ export default function MapScreen() {
         <MapSearchBar value={query} onChangeText={setQuery} />
         <MapFilters value={filter} onChange={setFilter} />
         {permission !== 'granted' && <LocationBanner onEnable={askLocation} />}
+        {permission === 'granted' && !precise && (
+          <LocationBanner
+            message="Position approximative · activez « Position exacte »"
+            actionLabel="Réglages"
+            onEnable={() => Linking.openSettings()}
+          />
+        )}
       </View>
       <View style={styles.controls} pointerEvents="box-none">
         <MapControls
@@ -61,11 +68,7 @@ export default function MapScreen() {
       </View>
       {selected && (
         <View style={[styles.sheet, { bottom: layout.tabBar.height + layout.tabBar.bottom + 16 + Math.max(insets.bottom - 20, 0) }]}>
-          <AlertSheet
-            alert={selected}
-            onGo={() => openDirections(selected.position)}
-            onCallEmergency={() => callEmergency()}
-          />
+          <AlertSheet alert={selected} onCallEmergency={() => callEmergency()} />
         </View>
       )}
     </View>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { mockAd } from '@/mocks/ad';
+import { mockAd } from './ad-content';
 import { useIsAlertActive } from '@/stores/alert';
 import { colors, radii, shadows, spacing } from '@/theme';
 

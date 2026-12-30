@@ -59,7 +59,8 @@ export default function AlertPreferencesScreen() {
           maximumValue={RADIUS_MAX_KM}
           step={1}
           value={settings.radiusKm}
-          onValueChange={(v) => settings.update({ radiusKm: Math.round(v) })}
+          onValueChange={(v) => useSettings.setState({ radiusKm: Math.round(v) })}
+          onSlidingComplete={(v) => settings.update({ radiusKm: Math.round(v) })}
           minimumTrackTintColor={colors.safe}
           maximumTrackTintColor={colors.toggleOff}
           thumbTintColor={colors.safe}

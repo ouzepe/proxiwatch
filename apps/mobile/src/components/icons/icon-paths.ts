@@ -143,6 +143,55 @@ export const ICONS = defineIcons({
   ],
   download: [{ type: 'path', d: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14' }],
   trash: [{ type: 'path', d: 'M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13' }],
+  newspaper: [
+    { type: 'path', d: 'M5 5h11v14H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1z' },
+    { type: 'path', d: 'M16 9h3a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-2' },
+    { type: 'path', d: 'M8 9h5M8 12.5h5M8 16h3' },
+  ],
+  snowflake: [
+    { type: 'path', d: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9' },
+    { type: 'path', d: 'M10 4.5l2 1.5 2-1.5M10 19.5l2-1.5 2 1.5' },
+  ],
+  barrier: [
+    { type: 'rect', x: 3, y: 8, width: 18, height: 5, rx: 1 },
+    { type: 'path', d: 'M7 13v7M17 13v7M7 8l2.5-3M14 8l2.5-3' },
+  ],
+  home: [
+    { type: 'path', d: 'M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z' },
+    { type: 'path', d: 'M10 20v-5h4v5' },
+  ],
+  calendar: [
+    { type: 'rect', x: 4, y: 5, width: 16, height: 15, rx: 2 },
+    { type: 'path', d: 'M4 10h16M9 3v4M15 3v4' },
+  ],
+  calendarCheck: [
+    { type: 'rect', x: 4, y: 5, width: 16, height: 15, rx: 2 },
+    { type: 'path', d: 'M4 10h16M9 3v4M15 3v4' },
+    { type: 'path', d: 'M10.5 14.5l1.5 1.5 2.5-3' },
+  ],
+  bookmark: [{ type: 'path', d: 'M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z' }],
+  bookmarkFilled: [{ type: 'path', d: 'M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z', filled: true }],
+  refresh: [
+    { type: 'path', d: 'M20 11a8 8 0 0 0-14.5-4.5L4 8' },
+    { type: 'path', d: 'M4 4v4h4' },
+    { type: 'path', d: 'M4 13a8 8 0 0 0 14.5 4.5L20 16' },
+    { type: 'path', d: 'M20 20v-4h-4' },
+  ],
+  chevronDown: [{ type: 'path', d: 'M6 9l6 6 6-6' }],
+  pencil: [
+    { type: 'path', d: 'M4 20h4L19 9l-4-4L4 16v4z' },
+    { type: 'path', d: 'M13.5 6.5l4 4' },
+  ],
+  send: [{ type: 'path', d: 'M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z' }],
+  contacts: [
+    { type: 'rect', x: 4, y: 3, width: 16, height: 18, rx: 3 },
+    { type: 'circle', cx: 12, cy: 10, r: 2.8 },
+    { type: 'path', d: 'M7.5 17c.8-2 2.5-3 4.5-3s3.7 1 4.5 3' },
+  ],
+  info: [
+    { type: 'circle', cx: 12, cy: 12, r: 9 },
+    { type: 'path', d: 'M12 11v5M12 8h.01' },
+  ],
 });
 
 export type IconName = keyof typeof ICONS;

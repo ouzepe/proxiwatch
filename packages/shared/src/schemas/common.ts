@@ -12,7 +12,8 @@ export const healthSchema = z.object({
   services: z.object({
     database: z.enum(['up', 'down']),
     postgis: z.enum(['up', 'down']),
-    redis: z.enum(['up', 'down']),
+    /** `disabled` : REDIS_URL non renseignée (Redis n'est pas encore utilisé par les fonctionnalités). */
+    redis: z.enum(['up', 'down', 'disabled']),
   }),
 });
 export type Health = z.infer<typeof healthSchema>;

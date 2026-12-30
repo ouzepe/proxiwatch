@@ -10,6 +10,7 @@ import { Card, IconTile, StatusDot, Text, type TileTone } from '../ui';
 const APPEARANCE: Record<NotificationType, { icon: IconName; tone: TileTone; strokeWidth: number }> = {
   alert_nearby: { icon: 'shieldAlert', tone: 'danger', strokeWidth: 2 },
   missing_new: { icon: 'megaphoneSmall', tone: 'missing', strokeWidth: 2 },
+  missing_seen: { icon: 'eye', tone: 'missing', strokeWidth: 2 },
   missing_found: { icon: 'check', tone: 'safe', strokeWidth: 2.2 },
   guardian_accepted: { icon: 'userCheck', tone: 'neutral', strokeWidth: 1.9 },
   search_extended: { icon: 'radius', tone: 'neutral', strokeWidth: 1.9 },

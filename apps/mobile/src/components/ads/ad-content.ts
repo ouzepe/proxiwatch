@@ -1,4 +1,4 @@
-/** Contenu factice de l'encart publicitaire (remplacé par AdMob à l'étape h). */
+/** Contenu de démonstration de l’encart publicitaire, affiché tant qu’AdMob n’est pas branché (étape h). */
 export const mockAd = {
   advertiser: 'Brisa Vélos',
   initial: 'B',

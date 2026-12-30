@@ -8,3 +8,10 @@ dist/
 coverage/
 supabase/.branches
 supabase/.temp
+
+# Photos envoyées depuis l’app (les images de démo, elles, sont versionnées)
+apps/api/public/uploads/users/*
+!apps/api/public/uploads/users/.gitkeep
+
+# Outils Claude Code locaux
+.claude/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Supprimer un gardien</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; inset: 0; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 28px; font-weight: 600">Mes gardiens</span><span style="font-size: 15px; color: #5B647D">Prévenus dès que vous déclenchez une alerte</span></div>
+<div style="height: 128px; border-radius: 24px; background: #FFFFFF"></div>
+<div style="height: 128px; border-radius: 24px; background: #FFFFFF"></div>
+<div style="height: 128px; border-radius: 24px; background: #FFFFFF"></div>
+<div style="height: 56px; border-radius: 20px; border: 1.5px dashed #8FA0B5"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(14,24,48,0.48)"></div>
+<section role="alertdialog" aria-modal="true" aria-labelledby="del-title" style="position: absolute; left: 24px; right: 24px; top: 236px; background: #FFFFFF; border-radius: 28px; padding: 24px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 20px 50px rgba(14,24,48,0.25)">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: #FDECEC; color: #C8303A; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"></path></svg></span>
+<h2 id="del-title" style="margin: 6px 0 0; font-size: 21px; font-weight: 600; text-align: center; line-height: 1.25">Retirer Marie de vos gardiens ?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5B647D; text-align: center">Elle ne sera plus prévenue si vous déclenchez une alerte. Vous pourrez l’inviter à nouveau plus tard.</p>
+<div style="margin-top: 12px; align-self: stretch; display: flex; flex-direction: column; gap: 10px">
+<a href="Gardiens.dc.html" style="height: 54px; border-radius: 18px; background: #C8303A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Supprimer</a>
+<a href="EditerGardien.dc.html" style="height: 54px; border-radius: 18px; background: #F3F6F9; color: #1E2433; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Annuler</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

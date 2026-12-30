@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, fontSizes, type FontSize } from '@/theme';
@@ -8,6 +9,8 @@ export type AvatarTone = keyof typeof colors.avatar;
 
 type Props = {
   initial: string;
+  /** Photo de profil ; l'initiale s'affiche si absente. */
+  uri?: string | null;
   tone?: AvatarTone;
   size?: number;
   /** Rayon personnalisé (avatar carré arrondi du profil) ; cercle par défaut. */
@@ -21,6 +24,7 @@ type Props = {
 
 export function Avatar({
   initial,
+  uri,
   tone = 'peach',
   size = 48,
   radius,
@@ -46,13 +50,18 @@ export function Avatar({
           borderWidth,
           borderColor,
           boxShadow: shadow,
+          overflow: 'hidden',
         },
         style,
       ]}
     >
+      {uri ? (
+        <Image source={{ uri }} style={{ width: '100%', height: '100%' }} contentFit="cover" transition={150} />
+      ) : (
       <Text size={fontSize} weight="semibold" color={c.fg} style={{ lineHeight: fontSizes[fontSize] * 1.2 }}>
         {initial}
       </Text>
+      )}
     </View>
   );
 }

@@ -5,14 +5,15 @@ import { colors, radii, shadows } from '@/theme';
 import { Icon } from '../icons/Icon';
 import { Avatar } from '../ui';
 
-type Props = { initial: string; onChangePhoto: () => void };
+type Props = { initial: string; uri?: string | null; onChangePhoto: () => void };
 
 /** Grand avatar carré arrondi avec bouton « Changer la photo ». */
-export function ProfileAvatar({ initial, onChangePhoto }: Props) {
+export function ProfileAvatar({ initial, uri, onChangePhoto }: Props) {
   return (
     <View>
       <Avatar
         initial={initial}
+        uri={uri}
         size={92}
         radius={radii.tabBar}
         borderWidth={4}

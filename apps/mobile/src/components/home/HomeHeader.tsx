@@ -7,6 +7,7 @@ import { Avatar, IconButton, StatusDot, Text } from '../ui';
 
 type Props = {
   firstName: string;
+  avatarUrl?: string | null;
   area: string;
   radiusKm: number;
   hasUnread: boolean;
@@ -14,7 +15,7 @@ type Props = {
   onProfile: () => void;
 };
 
-export function HomeHeader({ firstName, area, radiusKm, hasUnread, onNotifications, onProfile }: Props) {
+export function HomeHeader({ firstName, avatarUrl, area, radiusKm, hasUnread, onNotifications, onProfile }: Props) {
   return (
     <View style={styles.row}>
       <View style={styles.texts}>
@@ -43,7 +44,7 @@ export function HomeHeader({ firstName, area, radiusKm, hasUnread, onNotificatio
           )}
         </IconButton>
         <Pressable onPress={onProfile} accessibilityRole="button" accessibilityLabel="Mon profil">
-          <Avatar initial={firstName.charAt(0)} size={48} borderWidth={3} shadow={shadows.button} />
+          <Avatar initial={firstName.charAt(0)} uri={avatarUrl} size={48} borderWidth={3} shadow={shadows.button} />
         </Pressable>
       </View>
     </View>

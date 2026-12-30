@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { mockApi } from '../mock-api';
+import { api } from '../endpoints';
 
 const KEY = ['notifications'] as const;
 
 export function useNotifications() {
-  return useQuery({ queryKey: KEY, queryFn: mockApi.listNotifications });
+  return useQuery({ queryKey: KEY, queryFn: api.notifications.list, refetchInterval: 60_000 });
 }
 
 export function useHasUnreadNotifications() {
@@ -16,7 +16,15 @@ export function useHasUnreadNotifications() {
 export function useMarkAllNotificationsRead() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: mockApi.markAllNotificationsRead,
+    mutationFn: api.notifications.markAllRead,
+    onSuccess: (data) => qc.setQueryData(KEY, data),
+  });
+}
+
+export function useMarkNotificationRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: api.notifications.markRead,
     onSuccess: (data) => qc.setQueryData(KEY, data),
   });
 }

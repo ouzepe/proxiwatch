@@ -22,6 +22,27 @@
       "when": 1798587489380,
       "tag": "0002_ambiguous_cerise",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798656893035,
+      "tag": "0003_news_guardian_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798656893100,
+      "tag": "0004_bookmarks_password_resets",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798660846888,
+      "tag": "0005_enable_rls",
+      "breakpoints": true
     }
   ]
 }

@@ -35,7 +35,7 @@ export default function HomeScreen() {
   const nearest = [...alerts].sort((a, b) => a.distanceM - b.distanceM)[0];
 
   const triggerSos = () => {
-    startAlert();
+    startAlert({ position: useLocation.getState().position, addressLabel: areaLabel, silent: silentSos });
     router.push('/alerte');
   };
 
@@ -43,6 +43,7 @@ export default function HomeScreen() {
     <Screen withTabBar>
       <HomeHeader
         firstName={user.firstName}
+        avatarUrl={user.avatarUrl}
         area={locationGranted ? (areaLabel ?? 'Localisation…') : 'Localisation désactivée'}
         radiusKm={radiusKm}
         hasUnread={hasUnread}

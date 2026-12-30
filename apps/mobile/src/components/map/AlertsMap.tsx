@@ -48,6 +48,10 @@ export function AlertsMap({
 }: Props) {
   const mapRef = useRef<MapView>(null);
   const regionRef = useRef<Region>(regionForRadius(center, radiusKm));
+  /** Vrai tant que la carte suit ma position ; faux dès que l'utilisateur la déplace à la main. */
+  const followingRef = useRef(true);
+  /** Vrai une fois la carte cadrée sur ma vraie position (premier point GPS). */
+  const framedOnMeRef = useRef(false);
 
   const zoomBy = (factor: number) => {
     const r = regionRef.current;
@@ -58,14 +62,29 @@ export function AlertsMap({
   useImperativeHandle(ref, () => ({
     zoomIn: () => zoomBy(1 / ZOOM_FACTOR),
     zoomOut: () => zoomBy(ZOOM_FACTOR),
-    recenter: () => mapRef.current?.animateToRegion(regionForRadius(center, radiusKm), 400),
+    recenter: () => {
+      followingRef.current = true;
+      mapRef.current?.animateToRegion(regionForRadius(center, radiusKm), 400);
+    },
   }));
 
-  // Recentre la carte quand la position arrive ou change de zone.
   const { lat, lng } = center;
+  const hasMe = me !== null;
+
+  // Premier point GPS ou changement de rayon : cadre tout le périmètre autour de moi.
   useEffect(() => {
+    if (hasMe) framedOnMeRef.current = true;
+    followingRef.current = true;
     mapRef.current?.animateToRegion(regionForRadius({ lat, lng }, radiusKm), 400);
-  }, [lat, lng, radiusKm]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement à l'arrivée de la position et au changement de rayon
+  }, [hasMe, radiusKm]);
+
+  // Déplacements suivants : suit ma position en gardant le zoom choisi, sauf si l'utilisateur explore la carte.
+  useEffect(() => {
+    if (!framedOnMeRef.current || !followingRef.current) return;
+    const r = regionRef.current;
+    mapRef.current?.animateToRegion({ ...r, latitude: lat, longitude: lng }, 400);
+  }, [lat, lng]);
 
   return (
     <MapView
@@ -76,6 +95,9 @@ export function AlertsMap({
       initialRegion={regionForRadius(center, radiusKm)}
       onRegionChangeComplete={(r) => {
         regionRef.current = r;
+      }}
+      onPanDrag={() => {
+        followingRef.current = false;
       }}
       showsPointsOfInterests={false}
       showsCompass={false}

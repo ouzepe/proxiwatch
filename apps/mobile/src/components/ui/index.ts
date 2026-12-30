@@ -17,3 +17,5 @@ export * from './SegmentedControl';
 export * from './StatusDot';
 export * from './Text';
 export * from './Toggle';
+export * from './ConfirmDialog';
+export * from './FormAlert';

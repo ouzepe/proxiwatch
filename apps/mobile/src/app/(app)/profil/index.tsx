@@ -5,10 +5,12 @@ import { useGuardians } from '@/api/hooks/guardians';
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import { AppVersion } from '@/components/profile/AppVersion';
 import { Badge, Button, IconButton, IconTile, ListGroup, ListRow, Screen, SectionTitle, Text } from '@/components/ui';
+import { useChangeAvatar } from '@/hooks/useChangeAvatar';
 import { useSession } from '@/stores/session';
 import { layout, spacing } from '@/theme';
 
 export default function ProfileScreen() {
+  const avatar = useChangeAvatar();
   const { user, signOut } = useSession();
   const { data: guardians = [] } = useGuardians();
   if (!user) return null;
@@ -18,7 +20,7 @@ export default function ProfileScreen() {
       <IconButton icon="chevronLeft" accessibilityLabel="Retour" onPress={() => router.back()} />
 
       <View style={styles.identity}>
-        <ProfileAvatar initial={user.firstName.charAt(0)} onChangePhoto={() => {}} />
+        <ProfileAvatar initial={user.firstName.charAt(0)} uri={user.avatarUrl} onChangePhoto={avatar.change} />
         <Text size="3xl" weight="semibold" style={styles.name} accessibilityRole="header">
           {user.firstName} {user.lastName}
         </Text>

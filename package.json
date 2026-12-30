@@ -12,6 +12,7 @@
     "db:stop": "supabase stop",
     "db:migrate": "pnpm --filter @proxiwatch/api db:migrate",
     "db:generate": "pnpm --filter @proxiwatch/api db:generate",
+    "db:seed": "pnpm --filter @proxiwatch/api db:seed",
     "services:up": "docker compose up -d",
     "services:down": "docker compose down",
     "typecheck": "pnpm -r typecheck",

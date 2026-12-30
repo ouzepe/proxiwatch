@@ -19,11 +19,11 @@ export async function getHealth(): Promise<Health> {
   const [database, postgis, redisStatus] = await Promise.all([
     probe(() => sql`select 1`),
     probe(() => sql`select extensions.postgis_version()`),
-    probe(() => redis.ping()),
+    redis ? probe(() => redis!.ping()) : Promise.resolve('disabled' as const),
   ]);
   const services = { database, postgis, redis: redisStatus };
   return {
-    status: Object.values(services).every((s) => s === 'up') ? 'ok' : 'degraded',
+    status: Object.values(services).every((s) => s !== 'down') ? 'ok' : 'degraded',
     version: process.env.npm_package_version ?? '0.1.0',
     services,
   };

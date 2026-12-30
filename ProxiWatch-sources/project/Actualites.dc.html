@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Actualités</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+</style>
+</helmet>
+<div style="width: 390px; height: 1120px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box">
+<div style="padding: 56px 20px 0; display: flex; flex-direction: column">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; color: #5B647D">Mardi 29 décembre</span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.4px">Actualités</h1>
+</div>
+<button aria-label="Rechercher une actualité" style="width: 48px; height: 48px; border-radius: 50%; border: none; background: #FFFFFF; color: #1E2433; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(30,36,51,0.08); cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg></button>
+</div>
+
+<div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<button style="height: 40px; padding: 0 12px 0 10px; border-radius: 999px; border: none; background: #FFFFFF; color: #1E2433; font-family: inherit; font-size: 14px; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(30,36,51,0.06); cursor: pointer">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: #D5F3EF; color: #0B7A70; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>
+<span style="font-weight: 600">Lyon 3e</span><span style="color: #8A93A8">·</span><span style="color: #4A5368">2 km</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B647D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="font-size: 13px; color: #5B647D">Mis à jour il y a 2 min</span>
+</div>
+
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{ true }}">
+<a href="#" style="margin-top: 14px; display: flex; align-items: center; gap: 12px; background: #FFF4D6; border-radius: 20px; padding: 12px 14px; color: #5C3D00; text-decoration: none">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #FFD166; color: #5C3D00; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"></path><path d="M10 4.5l2 1.5 2-1.5M10 19.5l2-1.5 2 1.5"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">Vigilance verglas cette nuit</span><span style="font-size: 13px; color: #7A5600">Météo locale · de 22 h à 9 h</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</sc-if>
+
+<div style="margin: 16px -20px 0; padding: 0 20px 2px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{showFeatured}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 20px 0 10px; font-size: 18px; font-weight: 600">À la une</h2>
+<a href="#" style="position: relative; display: block; height: 210px; border-radius: 26px; overflow: hidden; text-decoration: none; color: #FFFFFF; box-shadow: 0 10px 26px rgba(27,42,74,0.22)">
+<svg aria-hidden="true" width="350" height="210" viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<defs>
+<pattern id="awR" width="14" height="20" patternUnits="userSpaceOnUse"><rect width="7" height="20" fill="#E5484D"></rect><rect x="7" width="7" height="20" fill="#FFF7EC"></rect></pattern>
+<pattern id="awT" width="14" height="20" patternUnits="userSpaceOnUse"><rect width="7" height="20" fill="#0F9488"></rect><rect x="7" width="7" height="20" fill="#FFF7EC"></rect></pattern>
+<pattern id="awB" width="14" height="20" patternUnits="userSpaceOnUse"><rect width="7" height="20" fill="#2F68F5"></rect><rect x="7" width="7" height="20" fill="#FFF7EC"></rect></pattern>
+</defs>
+<rect width="350" height="210" fill="#1B2A4A"></rect>
+<circle cx="306" cy="36" r="13" fill="#FFE8A3"></circle>
+<circle cx="40" cy="22" r="1.6" fill="#FFFFFF"></circle><circle cx="120" cy="14" r="1.2" fill="#FFFFFF"></circle><circle cx="250" cy="20" r="1.4" fill="#FFFFFF"></circle><circle cx="200" cy="10" r="1" fill="#FFFFFF"></circle>
+<path d="M0 46 Q 90 86 175 50 T 350 52" stroke="#3A4C74" stroke-width="2" fill="none"></path>
+<circle cx="20" cy="55" r="4" fill="#FFD166"></circle><circle cx="50" cy="63" r="4" fill="#FF8A3D"></circle><circle cx="80" cy="67" r="4" fill="#9FE6DD"></circle><circle cx="110" cy="66" r="4" fill="#FFD166"></circle><circle cx="140" cy="61" r="4" fill="#FF8A3D"></circle><circle cx="170" cy="52" r="4" fill="#9FE6DD"></circle><circle cx="200" cy="44" r="4" fill="#FFD166"></circle><circle cx="230" cy="37" r="4" fill="#FF8A3D"></circle><circle cx="260" cy="33" r="4" fill="#9FE6DD"></circle><circle cx="290" cy="36" r="4" fill="#FFD166"></circle><circle cx="320" cy="43" r="4" fill="#FF8A3D"></circle>
+<polygon points="40,70 12,170 68,170" fill="#1F6F5C"></polygon><polygon points="40,96 20,150 60,150" fill="#258A72"></polygon><circle cx="40" cy="68" r="4" fill="#FFD166"></circle>
+<rect x="86" y="120" width="72" height="56" fill="#F4E3C3"></rect><rect x="96" y="134" width="52" height="16" rx="3" fill="#FFD166"></rect><rect x="86" y="150" width="72" height="26" fill="#C98B4B"></rect><rect x="82" y="102" width="80" height="20" fill="url(#awR)"></rect>
+<rect x="176" y="112" width="84" height="64" fill="#F4E3C3"></rect><rect x="186" y="126" width="64" height="18" rx="3" fill="#FFD166"></rect><rect x="176" y="148" width="84" height="28" fill="#B9773C"></rect><rect x="172" y="94" width="92" height="20" fill="url(#awT)"></rect>
+<rect x="278" y="122" width="66" height="54" fill="#F4E3C3"></rect><rect x="288" y="136" width="46" height="14" rx="3" fill="#FFD166"></rect><rect x="278" y="150" width="66" height="26" fill="#C98B4B"></rect><rect x="274" y="104" width="74" height="20" fill="url(#awB)"></rect>
+<rect y="174" width="350" height="36" fill="#24365C"></rect>
+<circle cx="70" cy="90" r="1.8" fill="#FFFFFF" opacity="0.8"></circle><circle cx="165" cy="80" r="1.6" fill="#FFFFFF" opacity="0.8"></circle><circle cx="268" cy="76" r="1.8" fill="#FFFFFF" opacity="0.8"></circle><circle cx="330" cy="96" r="1.4" fill="#FFFFFF" opacity="0.8"></circle>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(to top, rgba(14,24,48,0.94), rgba(14,24,48,0))"></div>
+<div style="position: absolute; left: 14px; top: 14px; display: flex; gap: 6px">
+<span style="background: #FFFFFF; color: #1E2433; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">À la une</span>
+<span style="background: #ECE7FF; color: #4B3BA8; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">Événement</span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 20px; font-weight: 600; line-height: 1.2">Marché de Noël du quartier : stands et animations tout le week-end</span>
+<span style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #E3E9F5">
+<span style="display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>À 800 m</span>
+<span style="display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Sam. et dim.</span>
+</span>
+</div>
+</a>
+</sc-if>
+
+<div style="margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Près de chez vous</h2>
+<a href="#" style="font-size: 14px; font-weight: 600; color: #0B7A70; text-decoration: none">Tout voir</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 4px 14px rgba(30,36,51,0.05)">
+<span style="{{n.thumbStyle}}">
+<sc-if value="{{n.isSec}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path><path d="M12 8v4M12 15h.01"></path></svg></sc-if>
+<sc-if value="{{n.isCirc}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"></rect><path d="M7 13v7M17 13v7M7 8l2.5-3M14 8l2.5-3"></path></svg></sc-if>
+<sc-if value="{{n.isLocal}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M10 20v-5h4v5"></path></svg></sc-if>
+<sc-if value="{{n.isEvent}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path><path d="M10.5 14.5l1.5 1.5 2.5-3"></path></svg></sc-if>
+<sc-if value="{{n.isMeteo}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"></path><path d="M10 4.5l2 1.5 2-1.5M10 19.5l2-1.5 2 1.5"></path></svg></sc-if>
+</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; font-weight: 600"><span style="{{n.catStyle}}">{{n.cat}}</span><span style="color: #5B647D; font-weight: 500"> · {{n.when}}</span></span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{n.title}}</span>
+<span style="display: flex; align-items: center; gap: 4px; font-size: 13px; color: #5B647D"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>{{n.meta}}</span>
+</div>
+<button aria-label="Enregistrer cette actualité" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F3F6F9; color: #4A5368; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"></path></svg></button>
+</article>
+</sc-for>
+</div>
+
+<div style="margin-top: 16px; background: #1E2433; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">Vous avez vu quelque chose ?</span><span style="font-size: 13px; color: #C3CCE6">Partagez une info utile avec vos voisins.</span></span>
+<a href="PartagerInfo.dc.html" style="height: 42px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; color: #1E2433; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center">Partager</a>
+</div>
+</div>
+
+<nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 84px; background: #FFFFFF; border-radius: 30px; box-shadow: 0 14px 34px rgba(30,36,51,0.12), 0 2px 6px rgba(30,36,51,0.05); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+Accueil</a>
+<a href="Carte.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>
+Carte</a>
+<a href="Annonces.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M4 10v4h3l6 4V6L7 10H4z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path><path d="M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg></span>
+Annonces</a>
+<a href="Actualites.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #1E2433; font-size: 14px; font-weight: 600; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #9FE6DD"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M5 5h11v14H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1z"></path><path d="M16 9h3a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-2"></path><path d="M8 9h5M8 12.5h5M8 16h3"></path></svg></span>
+Actus</a>
+<a href="Gardiens.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #6B7491; font-size: 14px; font-weight: 500; padding: 8px 0">
+<span style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: -2px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #EEF1F8"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"></path><path d="M15.5 5.2a3 3 0 0 1 0 5.6"></path><path d="M17.5 14.3c1.8.6 3 2.2 3.4 4.7"></path></svg></span>
+Gardiens</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { cat: 'Tout' };
+}
+renderVals() {
+const cat = this.state.cat;
+const colors = {
+'Sécurité': ['#FDECEC', '#B4232A'],
+'Circulation': ['#FEF3E2', '#92400E'],
+'Vie locale': ['#D5F3EF', '#0B7A70'],
+'Événements': ['#ECE7FF', '#4B3BA8'],
+'Météo': ['#E3EEFF', '#1F5BB8']
+};
+const news = [
+{ cat: 'Sécurité', when: 'il y a 35 min', title: 'Vols de vélos signalés près de la gare', meta: '900 m · signalé par 4 voisins' },
+{ cat: 'Circulation', when: 'il y a 1 h', title: 'Travaux : rue fermée à la circulation jusqu’à vendredi', meta: '400 m · Info trafic' },
+{ cat: 'Vie locale', when: 'hier', title: 'Collecte des sapins après les fêtes, place du marché', meta: '600 m · Vie du quartier' },
+{ cat: 'Événements', when: 'il y a 3 h', title: 'Concert gratuit à la médiathèque samedi soir', meta: '1,2 km · Agenda local' },
+{ cat: 'Météo', when: 'il y a 3 h', title: 'Risque de verglas cette nuit, prudence sur les trottoirs', meta: 'Tout le quartier · Météo locale' }
+];
+const labels = ['Tout', 'Sécurité', 'Circulation', 'Événements', 'Météo', 'Vie locale'];
+const list = cat === 'Tout' ? news.slice(0, 3) : news.filter((n) => n.cat === cat);
+return {
+chips: labels.map((l) => {
+const on = l === cat;
+return {
+label: l,
+pressed: on ? 'true' : 'false',
+pick: () => this.setState({ cat: l }),
+style: 'flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 999px; border: none; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #1E2433; color: #FFFFFF; box-shadow: 0 6px 14px rgba(30,36,51,0.2)' : 'background: #FFFFFF; color: #4A5368; box-shadow: 0 2px 8px rgba(30,36,51,0.05)')
+};
+}),
+showBanner: cat === 'Tout',
+showFeatured: cat === 'Tout' || cat === 'Événements',
+items: list.map((n) => ({
+cat: n.cat, when: n.when, title: n.title, meta: n.meta,
+isSec: n.cat === 'Sécurité', isCirc: n.cat === 'Circulation', isLocal: n.cat === 'Vie locale', isEvent: n.cat === 'Événements', isMeteo: n.cat === 'Météo',
+thumbStyle: 'width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: ' + colors[n.cat][0] + '; color: ' + colors[n.cat][1],
+catStyle: 'color: ' + colors[n.cat][1]
+}))
+};
+}
+}
+</script>
+</body>
+</html>

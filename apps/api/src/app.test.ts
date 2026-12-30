@@ -23,6 +23,7 @@ describe('API de base', () => {
   it('renvoie une 404 JSON pour une route inconnue', async () => {
     const res = await request(createApp()).get('/nope');
     expect(res.status).toBe(404);
-    expect(res.body.error.code).toBe('not_found');
+    expect(res.body.error.code).toBe('route_not_found');
+    expect(res.body.error.message).toContain('GET /nope');
   });
 });

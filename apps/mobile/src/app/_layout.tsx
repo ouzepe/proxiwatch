@@ -1,13 +1,14 @@
 import { Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outfit_700Bold } from '@expo-google-fonts/outfit';
 import { Poppins_400Regular, Poppins_700Bold } from '@expo-google-fonts/poppins';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { queryClient } from '@/api/query-client';
 import { useLocationBootstrap } from '@/location/useLocationBootstrap';
 import { useSession } from '@/stores/session';
 import { colors } from '@/theme';
@@ -15,8 +16,9 @@ import { colors } from '@/theme';
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: 1 } } }));
-  const signedIn = useSession((s) => s.user !== null);
+  const status = useSession((s) => s.status);
+  const restore = useSession((s) => s.restore);
+  const signedIn = status === 'signedIn';
   useLocationBootstrap();
   const [fontsLoaded, fontError] = useFonts({
     Outfit_400Regular,
@@ -27,11 +29,17 @@ export default function RootLayout() {
     Poppins_700Bold,
   });
 
+  // Reprise de la session enregistrée (refresh token) au lancement.
   useEffect(() => {
-    if (fontsLoaded || fontError) SplashScreen.hideAsync();
-  }, [fontsLoaded, fontError]);
+    void restore();
+  }, [restore]);
 
-  if (!fontsLoaded && !fontError) return null;
+  const ready = (fontsLoaded || fontError) && status !== 'loading';
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>

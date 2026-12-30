@@ -5,17 +5,27 @@ import { colors, radii, shadows, spacing } from '@/theme';
 import { Icon } from '../icons/Icon';
 import { Text } from '../ui';
 
-/** Bandeau affiché sur la carte quand la localisation est refusée (carte centrée sur Paris). */
-export function LocationBanner({ onEnable }: { onEnable: () => void }) {
+type Props = {
+  onEnable: () => void;
+  message?: string;
+  actionLabel?: string;
+};
+
+/** Bandeau de la carte : localisation refusée (carte centrée sur Paris) ou position approximative. */
+export function LocationBanner({
+  onEnable,
+  message = 'Localisation désactivée · carte centrée sur Paris',
+  actionLabel = 'Activer',
+}: Props) {
   return (
     <View style={styles.banner}>
       <Icon name="pin" size={18} color={colors.dangerText} />
       <Text size="sm" color={colors.text} style={styles.text}>
-        Localisation désactivée · carte centrée sur Paris
+        {message}
       </Text>
       <Pressable onPress={onEnable} accessibilityRole="button" hitSlop={8}>
         <Text size="sm" weight="semibold" color={colors.safeText}>
-          Activer
+          {actionLabel}
         </Text>
       </Pressable>
     </View>

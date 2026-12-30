@@ -15,3 +15,18 @@ export const userSettingsSchema = z.object({
   biometricUnlock: z.boolean(),
 });
 export type UserSettings = z.infer<typeof userSettingsSchema>;
+
+/** Modification partielle des réglages (sans valeurs par défaut implicites). */
+export const userSettingsPatchSchema = z
+  .object({
+    radiusKm: z.number().int().min(RADIUS_MIN_KM).max(RADIUS_MAX_KM),
+    notifyPush: z.boolean(),
+    notifySms: z.boolean(),
+    notifyEmail: z.boolean(),
+    alertTypes: z.array(alertTypeSchema),
+    silentSos: z.boolean(),
+    locationSharing: z.boolean(),
+    biometricUnlock: z.boolean(),
+  })
+  .partial();
+export type UserSettingsPatch = z.infer<typeof userSettingsPatchSchema>;

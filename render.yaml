@@ -1,0 +1,29 @@
+# Déploiement gratuit de l'API sur Render (Blueprint) : Render → New → Blueprint → ce dépôt.
+# Les secrets marqués `sync: false` sont demandés à la création (DATABASE_URL de Supabase).
+services:
+  - type: web
+    name: proxiwatch-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @proxiwatch/api build
+    # Les migrations s'appliquent à chaque démarrage (sans effet si la base est déjà à jour).
+    startCommand: pnpm --filter @proxiwatch/api db:migrate:prod && pnpm --filter @proxiwatch/api start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: EMAIL_PROVIDER
+        value: console

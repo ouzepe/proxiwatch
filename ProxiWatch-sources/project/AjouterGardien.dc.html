@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ProxiWatch – Ajouter un gardien</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2433}a:hover{color:#0F9488}
+input::placeholder{color:#8A93A8}
+</style>
+</helmet>
+<div style="width: 390px; height: 960px; position: relative; overflow: hidden; background: #EAF7F6; font-family: 'Outfit', system-ui, sans-serif; color: #1E2433; box-sizing: border-box; padding: 56px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Gardiens.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #1E2433; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(30,36,51,0.08)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.3px">Ajouter un gardien</h1>
+<span style="font-size: 14px; color: #5B647D">Prévenu si vous déclenchez une alerte</span></div>
+</div>
+<button style="height: 56px; border-radius: 18px; border: none; background: #FFFFFF; color: #1E2433; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(30,36,51,0.06); cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><circle cx="12" cy="10" r="2.8"></circle><path d="M7.5 17c.8-2 2.5-3 4.5-3s3.7 1 4.5 3"></path></svg>Choisir dans mes contacts</button>
+<div style="display: flex; align-items: center; gap: 12px; color: #5B647D; font-size: 14px">
+<span style="flex: 1; height: 1px; background: #CBD8DA"></span>ou saisir ses coordonnées<span style="flex: 1; height: 1px; background: #CBD8DA"></span>
+</div>
+<form style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Prénom
+<input type="text" placeholder="Ex. : Marie" style="height: 54px; border: none; border-radius: 16px; padding: 0 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nom <span style="font-weight: 400; color: #5B647D; margin-top: -6px">facultatif</span>
+<input type="text" placeholder="Ex. : Martin" style="height: 54px; border: none; border-radius: 16px; padding: 0 14px; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1E2433; box-shadow: 0 4px 14px rgba(30,36,51,0.05); outline: none; min-width: 0"></label>
+</div>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600">Lien avec vous</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{relations}}" as="r" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">
+<span>E-mail <span style="color: #B4232A">*</span></span>
+<span style="display: flex; align-items: center; gap: 10px; height: 54px; background: #FFFFFF; border-radius: 16px; padding: 0 14px; color: #5B647D; box-shadow: 0 4px 14px rgba(30,36,51,0.05)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6 8.5-6"></path></svg>
+<input type="email" required placeholder="marie@email.com" style="flex: 1; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1E2433; min-width: 0"></span>
+<span style="font-size: 13px; font-weight: 400; color: #5B647D">Obligatoire : l’invitation et les alertes sont envoyées à cette adresse.</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">
+<span>Téléphone <span style="font-weight: 400; color: #5B647D">(facultatif)</span></span>
+<span style="display: flex; align-items: center; gap: 10px; height: 54px; background: #FFFFFF; border-radius: 16px; padding: 0 14px; color: #5B647D; box-shadow: 0 4px 14px rgba(30,36,51,0.05)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg>
+<input type="tel" placeholder="06 00 00 00 00" value="{{phone}}" onChange="{{setPhone}}" style="flex: 1; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1E2433; min-width: 0"></span></label>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 4px 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(30,36,51,0.05)">
+<span style="font-size: 14px; font-weight: 600; padding-top: 12px">Comment le prévenir ?</span>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EDF0F5">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">Par e-mail</span><span style="font-size: 13px; color: #5B647D">Avec le lien de suivi de l’alerte</span></span>
+<button type="button" role="switch" aria-checked="{{emailOn}}" aria-label="Prévenir par e-mail" onClick="{{toggleEmail}}" style="{{emailTrack}}"><span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.18)"></span></button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="{{smsTitleStyle}}">Par SMS</span><span style="font-size: 13px; color: #5B647D">{{smsHint}}</span></span>
+<button type="button" role="switch" aria-checked="{{smsOn}}" aria-disabled="{{smsDisabled}}" aria-label="Prévenir par SMS" onClick="{{toggleSms}}" style="{{smsTrack}}"><span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.18)"></span></button>
+</div>
+</div>
+</form>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; gap: 8px; font-size: 13px; line-height: 1.4; color: #5B647D">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+Votre proche recevra une invitation par e-mail et devra l’accepter pour devenir gardien.</span>
+<a href="Gardiens.dc.html" style="height: 58px; border-radius: 20px; background: #1E2433; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 12px 26px rgba(30,36,51,0.22)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"></path></svg>Envoyer l’invitation</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { relation: 'Parent', sms: false, email: true, phone: '' };
+}
+renderVals() {
+const s = this.state;
+const hasPhone = s.phone.trim().length > 0;
+const smsOn = hasPhone && s.sms;
+const track = (on, disabled) => 'width: 52px; height: 32px; border-radius: 999px; border: none; padding: 3px; display: flex; flex-shrink: 0; box-sizing: border-box; cursor: ' + (disabled ? 'not-allowed' : 'pointer') + '; opacity: ' + (disabled ? '0.5' : '1') + '; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#0F9488' : '#C9D0DC');
+const labels = ['Parent', 'Frère / sœur', 'Conjoint·e', 'Ami·e', 'Voisin·e', 'Autre'];
+return {
+relations: labels.map((l) => {
+const on = s.relation === l;
+return {
+label: l,
+pressed: on ? 'true' : 'false',
+pick: () => this.setState({ relation: l }),
+style: 'height: 40px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (on ? 'border: 1.5px solid #1E2433; background: #1E2433; color: #FFFFFF' : 'border: 1.5px solid #D5DBE6; background: #FFFFFF; color: #4A5368')
+};
+}),
+phone: s.phone,
+setPhone: (e) => this.setState({ phone: e.target.value, sms: e.target.value.trim().length > 0 ? s.sms || s.phone.trim().length === 0 : false }),
+emailOn: s.email ? 'true' : 'false',
+emailTrack: track(s.email, false),
+toggleEmail: () => this.setState({ email: !s.email }),
+smsOn: smsOn ? 'true' : 'false',
+smsDisabled: hasPhone ? 'false' : 'true',
+smsTrack: track(smsOn, !hasPhone),
+smsTitleStyle: 'font-size: 16px; font-weight: 600; color: ' + (hasPhone ? '#1E2433' : '#5B647D'),
+smsHint: hasPhone ? 'Même sans l’application' : 'Ajoutez un numéro pour activer les SMS',
+toggleSms: () => { if (hasPhone) this.setState({ sms: !s.sms }); }
+};
+}
+}
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ export const notificationTypeSchema = z.enum([
   'missing_found',
   'guardian_accepted',
   'search_extended',
+  'missing_seen',
 ]);
 export type NotificationType = z.infer<typeof notificationTypeSchema>;
 
